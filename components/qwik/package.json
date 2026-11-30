@@ -1,0 +1,42 @@
+{
+  "name": "@park-ui/qwik",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "prepare": "panda codegen --clean --silent",
+    "prepare:local": "node ../../../panda/packages/cli/bin.js codegen --clean",
+    "dev": "vite dev ./dev",
+    "lint": "biome lint ./src",
+    "typecheck": "tsc",
+    "test": "vitest",
+    "test:ci": "vitest --run",
+    "test:browser": "vitest run --config vitest.browser.config.ts",
+    "registry:prepare": "scripts registry prepare --name @park-ui/qwik",
+    "registry:build": "scripts registry build qwik"
+  },
+  "exports": {
+    ".": "./src/components/ui/index.ts"
+  },
+  "devDependencies": {
+    "@internationalized/date": "3.12.4",
+    "@pandacss/dev": "1.8.1",
+    "@pandacss/preset-base": "1.8.1",
+    "@pandacss/preset-panda": "1.8.1",
+    "@park-ui/preset": "workspace:*",
+    "@park-ui/scripts": "workspace:*",
+    "@qwik.dev/core": "2.0.0-rc.4",
+    "@tanstack/virtual-core": "3.13.18",
+    "@vitest/browser": "4.1.8",
+    "@vitest/browser-playwright": "4.1.8",
+    "lorem-ipsum": "2.0.8",
+    "playwright": "1.58.0",
+    "typescript": "6.0.3",
+    "vite": "8.3.5",
+    "vite-tsconfig-paths": "6.0.5",
+    "vitest": "4.1.8",
+    "vitest-browser-qwik": "0.3.11"
+  },
+  "peerDependencies": {
+    "@qwik.dev/core": ">=2.0.0-rc.4"
+  }
+}
