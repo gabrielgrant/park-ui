@@ -1,9 +1,9 @@
 import { HoverCard } from '@ark-ui/qwik/hover-card'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { hoverCard } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withRootProvider, withContext } = createStyleContext(hoverCard)
+const { withRootProvider, withContext } = createSlotRecipeContext(hoverCard)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withRootProvider(HoverCard.Root)

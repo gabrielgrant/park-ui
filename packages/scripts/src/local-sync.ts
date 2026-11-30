@@ -22,7 +22,7 @@
  * Expected sibling layout (relative to the park-ui repo root):
  *   ../zag       gabrielgrant/zag  @ claude/confident-sagan-d2abxy        (`pnpm install --ignore-scripts` run)
  *   ../ark-qwik  gabrielgrant/ark  @ claude/busy-noether-lu8dvd (worktree ok)
- *   ../panda     gabrielgrant/panda @ claude/panda-qwik-v2-support-3nl3s5,
+ *   ../panda-v2  gabrielgrant/panda @ claude/v2-qwik-jsx (Panda 2 + Qwik 2 JSX),
  *                built (`pnpm install && pnpm build`)
  *
  * Re-run after any `bun install` (bun may prune unknown symlinks).
@@ -35,16 +35,20 @@ const rootDir = resolve(import.meta.dirname, '../../..')
 const parentDir = dirname(rootDir)
 const zagDir = join(parentDir, 'zag')
 const arkQwikDir = join(parentDir, 'ark-qwik')
-const pandaDir = join(parentDir, 'panda')
+const pandaDir = join(parentDir, 'panda-v2')
 const arkQwikPackage = join(arkQwikDir, 'packages', 'qwik')
+
+// bun may install a dependency under components/qwik/node_modules or hoist it
+// to the workspace root, depending on what else the workspace depends on
+const installed = (name: string) =>
+  [join(rootDir, 'components/qwik/node_modules', name), join(rootDir, 'node_modules', name)].find((dir) =>
+    existsSync(dir),
+  ) ?? join(rootDir, 'components/qwik/node_modules', name)
 
 const links = () => [
   { path: join(rootDir, 'components/qwik/node_modules/@ark-ui/qwik'), target: arkQwikPackage },
-  { path: join(arkQwikDir, 'node_modules/@qwik.dev'), target: join(rootDir, 'components/qwik/node_modules/@qwik.dev') },
-  {
-    path: join(arkQwikDir, 'node_modules/@internationalized'),
-    target: join(rootDir, 'components/qwik/node_modules/@internationalized'),
-  },
+  { path: join(arkQwikDir, 'node_modules/@qwik.dev'), target: installed('@qwik.dev') },
+  { path: join(arkQwikDir, 'node_modules/@internationalized'), target: installed('@internationalized') },
 ]
 
 const collectZagPackages = () => {
@@ -70,7 +74,7 @@ const checkLayout = () => {
     [zagDir, 'clone gabrielgrant/zag@claude/confident-sagan-d2abxy as ../zag'],
     [join(zagDir, 'node_modules'), 'run `pnpm install --ignore-scripts` in ../zag'],
     [arkQwikPackage, 'add an ark worktree of claude/busy-noether-lu8dvd as ../ark-qwik'],
-    [pandaDir, 'clone + build gabrielgrant/panda@claude/panda-qwik-v2-support-3nl3s5 as ../panda'],
+    [pandaDir, 'clone + build gabrielgrant/panda@claude/v2-qwik-jsx as ../panda-v2'],
   ] as const) {
     if (!existsSync(dir)) throw new Error(`missing linked checkout: ${dir} (${hint})`)
   }

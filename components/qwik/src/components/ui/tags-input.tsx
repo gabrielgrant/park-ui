@@ -1,11 +1,11 @@
 import { TagsInput, useTagsInputContext } from '@ark-ui/qwik/tags-input'
 import { component$ } from '@qwik.dev/core'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { tagsInput } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 import { XIcon } from './icons'
 
-const { withProvider, withContext } = createStyleContext(tagsInput)
+const { withProvider, withContext } = createSlotRecipeContext(tagsInput)
 
 export type RootProps = ComponentProps<typeof Root>
 export type ItemProps = ComponentProps<typeof Item>
@@ -27,7 +27,7 @@ export const Label = withContext(TagsInput.Label, 'label')
 
 export type { TagsInputValueChangeDetails as ValueChangeDetails } from '@ark-ui/qwik/tags-input'
 
-export interface TagsInputItemsProps extends Omit<ItemProps, 'value' | 'index'> {}
+export type TagsInputItemsProps = Omit<ItemProps, 'value' | 'index'>
 
 export const Items = component$<TagsInputItemsProps>((props) => {
   const api = useTagsInputContext()

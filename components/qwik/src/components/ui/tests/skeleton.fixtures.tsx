@@ -3,12 +3,7 @@ import { Skeleton, SkeletonCircle, SkeletonText } from '../skeleton'
 export const ComponentUnderTest = () => (
   <div>
     <SkeletonCircle boxSize="10" data-testid="circle" />
-    <SkeletonText
-      noOfLines={2}
-      gap="3"
-      data-testid="line"
-      rootProps={{ id: 'text-root' }}
-    />
+    <SkeletonText noOfLines={2} gap="3" data-testid="line" rootProps={{ id: 'text-root' }} />
     <Skeleton height="5" variant="shine" data-testid="block" />
   </div>
 )

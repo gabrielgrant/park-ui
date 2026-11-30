@@ -1,7 +1,7 @@
 import type { JSXOutput } from '@qwik.dev/core'
 import * as StyledRatingGroup from '@/components/ui/rating-group'
 
-export interface RatingProps extends StyledRatingGroup.RootProps {
+export type RatingProps = StyledRatingGroup.RootProps & {
   icon?: JSXOutput
   label?: JSXOutput
 }

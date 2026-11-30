@@ -1,11 +1,11 @@
 import { Dialog, useDialogContext } from '@ark-ui/qwik/dialog'
 import { ark } from '@ark-ui/qwik/factory'
 import { Slot, component$ } from '@qwik.dev/core'
-import { createStyleContext, styled } from 'styled-system/jsx'
+import { createSlotRecipeContext, styled } from 'styled-system/jsx'
 import { dialog } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withRootProvider, withContext } = createStyleContext(dialog)
+const { withRootProvider, withContext } = createSlotRecipeContext(dialog)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withRootProvider(Dialog.Root, {

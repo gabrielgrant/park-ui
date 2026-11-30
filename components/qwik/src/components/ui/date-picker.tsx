@@ -1,10 +1,10 @@
 import { DatePicker } from '@ark-ui/qwik/date-picker'
 import { cx } from 'styled-system/css'
-import { createStyleContext, styled } from 'styled-system/jsx'
+import { createSlotRecipeContext, styled } from 'styled-system/jsx'
 import { datePicker } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(datePicker)
+const { withProvider, withContext } = createSlotRecipeContext(datePicker)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(DatePicker.Root, 'root')

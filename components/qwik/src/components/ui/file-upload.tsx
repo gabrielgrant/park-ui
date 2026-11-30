@@ -1,12 +1,12 @@
 import { FileUpload, useFileUploadContext } from '@ark-ui/qwik/file-upload'
 import { component$ } from '@qwik.dev/core'
-import { createStyleContext, Stack } from 'styled-system/jsx'
+import { createSlotRecipeContext, Stack } from 'styled-system/jsx'
 import { fileUpload } from 'styled-system/recipes'
 import type { ComponentProps, HTMLStyledProps } from 'styled-system/types'
 import { FileIcon, XIcon } from './icons'
 import { Span } from './span'
 
-const { withProvider, withContext } = createStyleContext(fileUpload)
+const { withProvider, withContext } = createSlotRecipeContext(fileUpload)
 
 export type RootProps = ComponentProps<typeof Root>
 export type ItemProps = ComponentProps<typeof Item>
@@ -35,7 +35,7 @@ interface ItemsBaseProps {
   files?: File[] | undefined
 }
 
-interface ItemsProps extends Omit<ItemProps, 'file'>, ItemsBaseProps {}
+type ItemsProps = Omit<ItemProps, 'file'> & ItemsBaseProps
 
 export const Items = component$<ItemsProps>((props) => {
   const { showSize, clearable, files, ...rest } = props
@@ -58,7 +58,7 @@ export const Items = component$<ItemsProps>((props) => {
   )
 })
 
-interface FileUploadListProps extends ItemsBaseProps {}
+type FileUploadListProps = ItemsBaseProps
 
 export const List = (props: FileUploadListProps) => {
   const { showSize, clearable, files, ...rest } = props
@@ -70,7 +70,7 @@ export const List = (props: FileUploadListProps) => {
   )
 }
 
-export interface FileTextProps extends HTMLStyledProps<'span'> {
+export type FileTextProps = HTMLStyledProps<'span'> & {
   fallback?: string | undefined
 }
 

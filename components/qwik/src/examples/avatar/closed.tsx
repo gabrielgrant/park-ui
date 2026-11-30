@@ -1,7 +1,7 @@
 import type { JSXOutput } from '@qwik.dev/core'
 import { Avatar as StyledAvatar } from '@/components/ui'
 
-export interface AvatarProps extends StyledAvatar.RootProps {
+export type AvatarProps = StyledAvatar.RootProps & {
   name?: string
   src?: string
   srcSet?: string

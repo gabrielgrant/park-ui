@@ -2,7 +2,7 @@ import type { ComponentProps } from 'styled-system/types'
 import { Group } from '@/components/ui'
 import * as StyledPinInput from '@/components/ui/pin-input'
 
-export interface PinInputProps extends StyledPinInput.RootProps {
+export type PinInputProps = StyledPinInput.RootProps & {
   count?: number
   inputProps?: ComponentProps<typeof StyledPinInput.HiddenInput>
   attached?: boolean

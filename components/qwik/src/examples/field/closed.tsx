@@ -1,7 +1,7 @@
 import type { JSXOutput } from '@qwik.dev/core'
 import * as StyledField from '@/components/ui/field'
 
-export interface FieldProps extends Omit<StyledField.RootProps, 'label'> {
+export type FieldProps = Omit<StyledField.RootProps, 'label'> & {
   label?: JSXOutput
   helperText?: JSXOutput
   errorText?: JSXOutput

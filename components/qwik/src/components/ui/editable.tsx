@@ -1,9 +1,9 @@
 import { Editable } from '@ark-ui/qwik/editable'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { editable } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(editable)
+const { withProvider, withContext } = createSlotRecipeContext(editable)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Editable.Root, 'root')

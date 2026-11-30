@@ -1,16 +1,16 @@
 import { ark } from '@ark-ui/qwik/factory'
 import type { JSXOutput } from '@qwik.dev/core'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { inputGroup } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(inputGroup)
+const { withProvider, withContext } = createSlotRecipeContext(inputGroup)
 
 type RootProps = ComponentProps<typeof Root>
 const Root = withProvider(ark.div, 'root')
 const Element = withContext(ark.div, 'element')
 
-export interface InputGroupProps extends RootProps {
+export type InputGroupProps = RootProps & {
   startElement?: JSXOutput | undefined
   endElement?: JSXOutput | undefined
 }

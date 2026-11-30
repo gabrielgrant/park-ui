@@ -1,7 +1,7 @@
 import type { JSXChildren, JSXOutput } from '@qwik.dev/core'
 import * as StyledAlert from '@/components/ui/alert'
 
-export interface AlertProps extends Omit<StyledAlert.RootProps, 'title'> {
+export type AlertProps = Omit<StyledAlert.RootProps, 'title'> & {
   startElement?: JSXOutput
   endElement?: JSXOutput
   title?: JSXOutput

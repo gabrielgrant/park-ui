@@ -6,7 +6,7 @@ import { styled } from 'styled-system/jsx'
 // The generated qwik `styled` factory is an inline-component wrapper — the
 // shape ark's PLAN.md R1 found to drop trusted events when it re-spreads
 // props onto an inner element. This is the direct browser check (PC2 for the
-// factory itself, independent of createStyleContext).
+// factory itself, independent of createSlotRecipeContext).
 const Counter = component$(() => {
   const count = useSignal(0)
   return (

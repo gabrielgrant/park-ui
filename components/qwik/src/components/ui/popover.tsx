@@ -1,10 +1,10 @@
 import { ark } from '@ark-ui/qwik/factory'
 import { Popover } from '@ark-ui/qwik/popover'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { popover } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withRootProvider, withContext } = createStyleContext(popover)
+const { withRootProvider, withContext } = createSlotRecipeContext(popover)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withRootProvider(Popover.Root, {

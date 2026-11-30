@@ -1,7 +1,7 @@
 import type { JSXOutput } from '@qwik.dev/core'
 import * as StyledProgress from '@/components/ui/progress'
 
-export interface ProgressProps extends StyledProgress.RootProps {
+export type ProgressProps = StyledProgress.RootProps & {
   showValueText?: boolean
   valueText?: JSXOutput
   label?: JSXOutput

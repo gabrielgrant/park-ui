@@ -18,7 +18,9 @@ describe('Checkbox (styled, SSR)', () => {
     const { document } = await ssrRenderToDom(<ComponentUnderTest />, { qwikLoader: true })
 
     expect(getClasses(document, '[data-part="root"]')).toContain('checkbox__root--size_md')
-    expect(getClasses(document, '[data-part="control"]')).toContain('checkbox__control--variant_solid')
+    expect(getClasses(document, '[data-part="control"]')).toContain(
+      'checkbox__control--variant_solid',
+    )
   })
 
   it('changes slot classes with variant props', async () => {
@@ -27,8 +29,12 @@ describe('Checkbox (styled, SSR)', () => {
     })
 
     expect(getClasses(document, '[data-part="root"]')).toContain('checkbox__root--size_lg')
-    expect(getClasses(document, '[data-part="control"]')).toContain('checkbox__control--variant_outline')
-    expect(getClasses(document, '[data-part="control"]')).not.toContain('checkbox__control--variant_solid')
+    expect(getClasses(document, '[data-part="control"]')).toContain(
+      'checkbox__control--variant_outline',
+    )
+    expect(getClasses(document, '[data-part="control"]')).not.toContain(
+      'checkbox__control--variant_solid',
+    )
   })
 
   it('merges a user class after the slot classes', async () => {
@@ -58,12 +64,16 @@ describe('Checkbox (styled, SSR)', () => {
     expect(indicators.length).toBe(2)
     expect(indicators[0]?.hasAttribute('hidden')).toBe(false)
     expect(indicators[1]?.hasAttribute('hidden')).toBe(true)
-    expect(document.querySelector('[data-part="indicator"] svg title')?.textContent).toBe('Checkmark')
+    expect(document.querySelector('[data-part="indicator"] svg title')?.textContent).toBe(
+      'Checkmark',
+    )
   })
 
   it('reflects a controlled checked prop through SSR', async () => {
     const { document } = await ssrRenderToDom(<ComponentUnderTest checked />, { qwikLoader: true })
 
-    expect(document.querySelector('[data-part="control"]')?.getAttribute('data-state')).toBe('checked')
+    expect(document.querySelector('[data-part="control"]')?.getAttribute('data-state')).toBe(
+      'checked',
+    )
   })
 })

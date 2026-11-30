@@ -1,9 +1,9 @@
 import { ToggleGroup } from '@ark-ui/qwik/toggle-group'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { toggleGroup } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(toggleGroup)
+const { withProvider, withContext } = createSlotRecipeContext(toggleGroup)
 
 export type RootProps = ComponentProps<typeof Root>
 

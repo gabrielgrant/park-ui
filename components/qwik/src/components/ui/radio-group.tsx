@@ -1,9 +1,9 @@
 import { RadioGroup } from '@ark-ui/qwik/radio-group'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { radioGroup } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(radioGroup)
+const { withProvider, withContext } = createSlotRecipeContext(radioGroup)
 
 export type RootProps = ComponentProps<typeof Root>
 export type ItemProps = ComponentProps<typeof Item>

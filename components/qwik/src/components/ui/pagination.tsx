@@ -1,12 +1,12 @@
 import { Pagination, usePaginationContext } from '@ark-ui/qwik/pagination'
 import { type JSXOutput, component$ } from '@qwik.dev/core'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { pagination } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 import { IconButton, type IconButtonProps } from './icon-button'
 import { EllipsisIcon } from './icons'
 
-const { withProvider, withContext } = createStyleContext(pagination)
+const { withProvider, withContext } = createSlotRecipeContext(pagination)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Pagination.Root, 'root')
@@ -17,7 +17,7 @@ export const NextTrigger = withContext(Pagination.NextTrigger, 'nextTrigger')
 
 export type { PaginationPageChangeDetails as PageChangeDetails } from '@ark-ui/qwik/pagination'
 
-export interface PaginationItemsProps extends Omit<IconButtonProps, 'as' | 'type' | 'value'> {
+export type PaginationItemsProps = Omit<IconButtonProps, 'as' | 'type' | 'value'> & {
   ellipsis?: JSXOutput
 }
 

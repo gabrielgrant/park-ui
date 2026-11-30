@@ -1,10 +1,10 @@
 import { SegmentGroup } from '@ark-ui/qwik/segment-group'
 import type { JSXOutput } from '@qwik.dev/core'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { segmentGroup } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(segmentGroup)
+const { withProvider, withContext } = createSlotRecipeContext(segmentGroup)
 
 export type RootProps = ComponentProps<typeof Root>
 
@@ -27,7 +27,7 @@ interface Item {
 
 type ItemProps = ComponentProps<typeof Item>
 
-export interface ItemsProps extends Omit<ItemProps, 'value'> {
+export type ItemsProps = Omit<ItemProps, 'value'> & {
   items: Array<string | Item>
 }
 

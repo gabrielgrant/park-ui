@@ -1,11 +1,11 @@
 import { ark } from '@ark-ui/qwik/factory'
 import { Slider, useSliderContext } from '@ark-ui/qwik/slider'
 import { type JSXOutput, component$ } from '@qwik.dev/core'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { slider } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(slider)
+const { withProvider, withContext } = createSlotRecipeContext(slider)
 
 export const Root = withProvider(Slider.Root, 'root')
 export const Control = withContext(Slider.Control, 'control')
@@ -24,7 +24,7 @@ export type RootProps = ComponentProps<typeof Root>
 export type MarkerGroupProps = ComponentProps<typeof MarkerGroup>
 export type ThumbProps = ComponentProps<typeof Thumb>
 
-export interface MarksProps extends MarkerGroupProps {
+export type MarksProps = MarkerGroupProps & {
   marks?: Array<number | { value: number; label: JSXOutput }> | undefined
 }
 

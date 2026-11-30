@@ -1,7 +1,7 @@
 import type { JSXOutput } from '@qwik.dev/core'
 import * as StyledRadioGroup from '@/components/ui/radio-group'
 
-export interface RadioProps extends StyledRadioGroup.ItemProps {
+export type RadioProps = StyledRadioGroup.ItemProps & {
   inputProps?: StyledRadioGroup.ItemHiddenInputProps
   children?: JSXOutput
 }

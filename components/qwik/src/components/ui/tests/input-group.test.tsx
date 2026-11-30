@@ -20,8 +20,11 @@ describe('InputGroup (styled, SSR)', () => {
     const { document } = await ssrRenderToDom(<ComponentUnderTest />, { qwikLoader: true })
 
     const root = document.querySelector('[data-testid="group"]')
+    // dev builds add hidden HMR <script :=":useOn"> anchors next to component$
+    // hosts that render no element of their own; they are not rendered content
     const children = Array.from(root?.childNodes ?? []).filter(
-      (node): node is Element => node.nodeType === 1,
+      (node): node is Element =>
+        node.nodeType === 1 && (node as Element).tagName.toLowerCase() !== 'script',
     )
     expect(children.length).toBe(3)
     expect(children[0]?.querySelector('[data-testid="start-icon"]')).toBeTruthy()

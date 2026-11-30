@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'styled-system/types'
 import * as StyledNumberInput from '@/components/ui/number-input'
 
-export interface NumberInputProps extends StyledNumberInput.RootProps {
+export type NumberInputProps = StyledNumberInput.RootProps & {
   inputProps?: ComponentProps<typeof StyledNumberInput.Input>
 }
 

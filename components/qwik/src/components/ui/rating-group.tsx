@@ -4,12 +4,12 @@ import {
   useRatingGroupItemContext,
 } from '@ark-ui/qwik/rating-group'
 import { type JSXNode, type JSXOutput, Slot, component$, jsx } from '@qwik.dev/core'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { ratingGroup } from 'styled-system/recipes'
 import type { ComponentProps, HTMLStyledProps } from 'styled-system/types'
 import { StarIcon } from './icons'
 
-const { withProvider, withContext } = createStyleContext(ratingGroup)
+const { withProvider, withContext } = createSlotRecipeContext(ratingGroup)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(RatingGroup.Root, 'root')
@@ -23,7 +23,7 @@ export type {
   RatingGroupValueChangeDetails as ValueChangeDetails,
 } from '@ark-ui/qwik/rating-group'
 
-export interface ItemIndicatorProps extends HTMLStyledProps<'span'> {
+export type ItemIndicatorProps = HTMLStyledProps<'span'> & {
   icon?: JSXOutput | undefined
 }
 
@@ -68,7 +68,7 @@ export const ItemIndicator = (props: ItemIndicatorProps) => {
   )
 }
 
-export interface ItemsProps extends Omit<ComponentProps<typeof Item>, 'index'> {
+export type ItemsProps = Omit<ComponentProps<typeof Item>, 'index'> & {
   /**
    * Rendered twice per item (background + foreground). Items is a component$,
    * so the icon must be serializable: a host element (`<svg>`) or a

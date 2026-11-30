@@ -1,10 +1,10 @@
 import { Carousel, useCarouselContext } from '@ark-ui/qwik/carousel'
 import { component$ } from '@qwik.dev/core'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { carousel } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(carousel)
+const { withProvider, withContext } = createSlotRecipeContext(carousel)
 
 const StyledRoot = withProvider(Carousel.Root, 'root', {
   shouldForwardProp: (prop) => prop === 'page',
@@ -12,7 +12,7 @@ const StyledRoot = withProvider(Carousel.Root, 'root', {
 })
 type StyledRootProps = ComponentProps<typeof StyledRoot>
 
-export interface RootProps extends Omit<StyledRootProps, 'page'> {
+export type RootProps = Omit<StyledRootProps, 'page'> & {
   page?: number | undefined
 }
 export const Root = (props: RootProps) => <StyledRoot {...(props as StyledRootProps)} />

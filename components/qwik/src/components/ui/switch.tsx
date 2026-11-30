@@ -1,11 +1,11 @@
 import { ark } from '@ark-ui/qwik/factory'
 import { Switch, useSwitchContext } from '@ark-ui/qwik/switch'
 import { type JSXOutput, Slot, component$ } from '@qwik.dev/core'
-import { createStyleContext, styled } from 'styled-system/jsx'
+import { createSlotRecipeContext, styled } from 'styled-system/jsx'
 import { switchRecipe } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(switchRecipe)
+const { withProvider, withContext } = createSlotRecipeContext(switchRecipe)
 
 export type RootProps = ComponentProps<typeof Root>
 export type HiddenInputProps = ComponentProps<typeof HiddenInput>
@@ -64,7 +64,7 @@ const ThumbIndicatorState = component$<ComponentProps<typeof StyledThumbIndicato
   )
 })
 
-export interface IndicatorProps extends ComponentProps<typeof StyledIndicator> {
+export type IndicatorProps = ComponentProps<typeof StyledIndicator> & {
   fallback?: JSXOutput | undefined
 }
 
@@ -80,7 +80,7 @@ export const Indicator = (props: IndicatorProps) => {
   )
 }
 
-export interface ThumbIndicatorProps extends ComponentProps<typeof StyledThumbIndicator> {
+export type ThumbIndicatorProps = ComponentProps<typeof StyledThumbIndicator> & {
   fallback?: JSXOutput | undefined
 }
 

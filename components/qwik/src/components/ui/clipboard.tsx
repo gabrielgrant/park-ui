@@ -1,10 +1,10 @@
 import { Clipboard } from '@ark-ui/qwik/clipboard'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { clipboard } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 import { CheckIcon, CopyIcon } from './icons'
 
-const { withProvider, withContext } = createStyleContext(clipboard)
+const { withProvider, withContext } = createSlotRecipeContext(clipboard)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Clipboard.Root, 'root')

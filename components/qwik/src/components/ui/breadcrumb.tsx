@@ -1,10 +1,10 @@
 import { ark } from '@ark-ui/qwik/factory'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { breadcrumb } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 import { ChevronRightIcon } from './icons'
 
-const { withProvider, withContext } = createStyleContext(breadcrumb)
+const { withProvider, withContext } = createSlotRecipeContext(breadcrumb)
 
 export type RootProps = ComponentProps<typeof Root>
 

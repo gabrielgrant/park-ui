@@ -1,14 +1,17 @@
-import { ark } from '@ark-ui/qwik/factory'
 import { Combobox, useComboboxContext, useComboboxItemContext } from '@ark-ui/qwik/combobox'
-import { type PropsOf, Slot, component$ } from '@qwik.dev/core'
-import { createStyleContext } from 'styled-system/jsx'
+import { ark } from '@ark-ui/qwik/factory'
+import { component$, type PropsOf, Slot } from '@qwik.dev/core'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { type ComboboxVariantProps, combobox } from 'styled-system/recipes'
-import type { HTMLStyledProps } from 'styled-system/types'
+import type { ComponentProps, JsxStyleProps, UnstyledProps } from 'styled-system/types'
 import { CheckIcon, ChevronsUpDownIcon, XIcon } from './icons'
 
-const { withProvider, withContext } = createStyleContext(combobox)
+const { withProvider, withContext } = createSlotRecipeContext(combobox)
 
-export type RootProps = HTMLStyledProps<'div'> & ComboboxVariantProps
+// only what Panda adds: ark's Root already supplies the div attributes, and
+// merging HTMLStyledProps<'div'> would let Qwik's on*$ index signature
+// replace ark's typed callbacks (onInputValueChange$, ...)
+export type RootProps = ComboboxVariantProps & JsxStyleProps & UnstyledProps
 
 export const Root = withProvider(Combobox.Root, 'root', {
   defaultProps: { positioning: { sameWidth: false } },
@@ -58,7 +61,7 @@ export const Empty = withContext(EmptyBase, 'empty')
 
 const StyledItemIndicator = withContext(Combobox.ItemIndicator, 'itemIndicator')
 
-export const ItemIndicator = component$<HTMLStyledProps<'div'>>((props) => {
+export const ItemIndicator = component$<ComponentProps<typeof StyledItemIndicator>>((props) => {
   const item = useComboboxItemContext()
 
   return item?.selected ? (

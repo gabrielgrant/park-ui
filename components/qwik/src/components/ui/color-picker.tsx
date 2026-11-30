@@ -1,10 +1,10 @@
 import { ColorPicker } from '@ark-ui/qwik/color-picker'
 import { cx } from 'styled-system/css'
-import { createStyleContext, styled } from 'styled-system/jsx'
+import { createSlotRecipeContext, styled } from 'styled-system/jsx'
 import { colorPicker } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(colorPicker)
+const { withProvider, withContext } = createSlotRecipeContext(colorPicker)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(ColorPicker.Root, 'root')

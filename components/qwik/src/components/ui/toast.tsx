@@ -1,11 +1,11 @@
 import { Toaster as ArkToaster, createToaster, Toast, type ToastOptions } from '@ark-ui/qwik/toast'
-import { createStyleContext, Stack, styled } from 'styled-system/jsx'
+import { createSlotRecipeContext, Stack, styled } from 'styled-system/jsx'
 import { button, toast as toastRecipe } from 'styled-system/recipes'
 import { Icon, type IconProps } from './icon'
 import { CheckCircleIcon, CircleAlertIcon, CircleXIcon, XIcon } from './icons'
 import { Spinner } from './spinner'
 
-const { withProvider, withContext } = createStyleContext(toastRecipe)
+const { withProvider, withContext } = createSlotRecipeContext(toastRecipe)
 
 const Root = withProvider(Toast.Root, 'root')
 const Title = withContext(Toast.Title, 'title')
@@ -20,7 +20,7 @@ const iconMap: Record<string, typeof CheckCircleIcon> = {
   error: CircleXIcon,
 }
 
-interface IndicatorProps extends IconProps {
+type IndicatorProps = IconProps & {
   type?: string | undefined
 }
 

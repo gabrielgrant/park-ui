@@ -1,7 +1,7 @@
 import { Fragment, type JSXOutput } from '@qwik.dev/core'
 import { Breadcrumb as StyledBreadcrumb } from '@/components/ui'
 
-export interface BreadcrumbProps extends StyledBreadcrumb.RootProps {
+export type BreadcrumbProps = StyledBreadcrumb.RootProps & {
   items: Array<{ title: JSXOutput; url?: string }>
 }
 

@@ -1,10 +1,10 @@
 import { Tooltip as ArkTooltip } from '@ark-ui/qwik/tooltip'
 import type { JSXOutput } from '@qwik.dev/core'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { tooltip } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withRootProvider, withContext } = createStyleContext(tooltip)
+const { withRootProvider, withContext } = createSlotRecipeContext(tooltip)
 
 type RootProps = ComponentProps<typeof Root>
 type ContentProps = ComponentProps<typeof Content>
@@ -18,7 +18,7 @@ const Content = withContext(ArkTooltip.Content, 'content')
 const Positioner = withContext(ArkTooltip.Positioner, 'positioner')
 const Trigger = withContext(ArkTooltip.Trigger, 'trigger')
 
-export interface TooltipProps extends Omit<RootProps, 'content' | 'children'> {
+export type TooltipProps = Omit<RootProps, 'content' | 'children'> & {
   showArrow?: boolean
   children?: JSXOutput
   content: JSXOutput

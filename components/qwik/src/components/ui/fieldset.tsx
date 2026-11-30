@@ -1,10 +1,10 @@
 import { ark } from '@ark-ui/qwik/factory'
 import { Fieldset } from '@ark-ui/qwik/fieldset'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { fieldset } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(fieldset)
+const { withProvider, withContext } = createSlotRecipeContext(fieldset)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Fieldset.Root, 'root')

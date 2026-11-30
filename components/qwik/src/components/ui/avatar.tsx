@@ -1,11 +1,11 @@
 import { Avatar } from '@ark-ui/qwik/avatar'
 import { type JSXOutput, type PropsOf, Slot, component$ } from '@qwik.dev/core'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { avatar } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 import { UserIcon } from './icons'
 
-const { withProvider, withContext } = createStyleContext(avatar)
+const { withProvider, withContext } = createSlotRecipeContext(avatar)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Avatar.Root, 'root')
@@ -25,7 +25,7 @@ export const Image = withContext(ImageBase, 'image', {
 
 export type { AvatarStatusChangeDetails as StatusChangeDetails } from '@ark-ui/qwik/avatar'
 
-export interface FallbackProps extends ComponentProps<typeof StyledFallback> {
+export type FallbackProps = ComponentProps<typeof StyledFallback> & {
   /**
    * The name to derive the initials from.
    * If not provided, the fallback will display a generic icon.

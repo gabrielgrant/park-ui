@@ -1,11 +1,11 @@
 import { Menu, useMenuItemContext } from '@ark-ui/qwik/menu'
 import { component$ } from '@qwik.dev/core'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { menu } from 'styled-system/recipes'
-import type { ComponentProps, HTMLStyledProps } from 'styled-system/types'
+import type { ComponentProps } from 'styled-system/types'
 import { CheckIcon, ChevronDownIcon } from './icons'
 
-const { withRootProvider, withContext } = createStyleContext(menu)
+const { withRootProvider, withContext } = createSlotRecipeContext(menu)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withRootProvider(Menu.Root, {
@@ -34,7 +34,7 @@ export type { MenuSelectionDetails as SelectionDetails } from '@ark-ui/qwik/menu
 
 const StyledItemIndicator = withContext(Menu.ItemIndicator, 'itemIndicator')
 
-export const ItemIndicator = component$<HTMLStyledProps<'div'>>((props) => {
+export const ItemIndicator = component$<ComponentProps<typeof StyledItemIndicator>>((props) => {
   const item = useMenuItemContext()
 
   return item?.checked ? (

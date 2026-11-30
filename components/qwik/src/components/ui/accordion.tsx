@@ -1,11 +1,11 @@
 import { Accordion } from '@ark-ui/qwik/accordion'
 import { ark } from '@ark-ui/qwik/factory'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { accordion } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 import { ChevronDownIcon } from './icons'
 
-const { withProvider, withContext } = createStyleContext(accordion)
+const { withProvider, withContext } = createSlotRecipeContext(accordion)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Accordion.Root, 'root')

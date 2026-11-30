@@ -1,5 +1,5 @@
 import { Checkbox as ArkCheckbox } from '@ark-ui/qwik/checkbox'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { checkbox } from 'styled-system/recipes'
 
 export const ArkOnly = () => (
@@ -10,7 +10,7 @@ export const ArkOnly = () => (
   </ArkCheckbox.Root>
 )
 
-const { withProvider, withContext } = createStyleContext(checkbox)
+const { withProvider, withContext } = createSlotRecipeContext(checkbox)
 const Root = withProvider('div', 'root')
 const Label = withContext('span', 'label')
 

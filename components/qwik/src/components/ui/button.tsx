@@ -26,7 +26,7 @@ export interface ButtonLoadingProps {
   spinnerPlacement?: 'start' | 'end' | undefined
 }
 
-export interface ButtonProps extends BaseButtonProps, ButtonLoadingProps {}
+export type ButtonProps = BaseButtonProps & ButtonLoadingProps
 
 const ButtonPropsContext = createContextId<ButtonVariantProps>('park-ui.button.props')
 
@@ -57,7 +57,7 @@ export const Button = component$<ButtonProps>((props) => {
   )
 })
 
-export interface ButtonGroupProps extends GroupProps, ButtonVariantProps {}
+export type ButtonGroupProps = GroupProps & ButtonVariantProps
 
 export const ButtonGroup = component$<ButtonGroupProps>((props) => {
   const [variantProps, restProps] = button.splitVariantProps(props)

@@ -1,10 +1,10 @@
 import { PinInput } from '@ark-ui/qwik/pin-input'
 import type { FunctionComponent } from '@qwik.dev/core'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { pinInput } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(pinInput)
+const { withProvider, withContext } = createSlotRecipeContext(pinInput)
 
 const StyledRoot = withProvider(PinInput.Root, 'root', {
   shouldForwardProp: (prop) => prop === 'mask',

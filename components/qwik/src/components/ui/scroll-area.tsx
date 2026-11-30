@@ -1,9 +1,9 @@
 import { ScrollArea } from '@ark-ui/qwik/scroll-area'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { scrollArea } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(scrollArea)
+const { withProvider, withContext } = createSlotRecipeContext(scrollArea)
 
 export type RootProps = ComponentProps<typeof Root>
 export type ContentProps = ComponentProps<typeof Content>

@@ -4,7 +4,7 @@ import { AbsoluteCenter } from './absolute-center'
 import { Span } from './span'
 import { Spinner } from './spinner'
 
-export interface LoaderProps extends HTMLStyledProps<'span'> {
+export type LoaderProps = HTMLStyledProps<'span'> & {
   /**
    * Whether the loader is visible
    * @default true

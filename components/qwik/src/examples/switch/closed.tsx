@@ -1,7 +1,7 @@
 import type { JSXOutput } from '@qwik.dev/core'
 import * as ParkSwitch from '@/components/ui/switch'
 
-export interface SwitchProps extends ParkSwitch.RootProps {
+export type SwitchProps = ParkSwitch.RootProps & {
   inputProps?: ParkSwitch.HiddenInputProps
   trackLabel?: { on: JSXOutput; off: JSXOutput }
   thumbLabel?: { on: JSXOutput; off: JSXOutput }

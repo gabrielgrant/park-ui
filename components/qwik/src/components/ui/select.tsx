@@ -7,15 +7,18 @@ import {
   useSelectContext,
   useSelectItemContext,
 } from '@ark-ui/qwik/select'
-import { type PropsOf, Slot, component$ } from '@qwik.dev/core'
-import { createStyleContext } from 'styled-system/jsx'
+import { component$, type PropsOf, Slot } from '@qwik.dev/core'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { type SelectVariantProps, select } from 'styled-system/recipes'
-import type { HTMLStyledProps } from 'styled-system/types'
+import type { ComponentProps, JsxStyleProps, UnstyledProps } from 'styled-system/types'
 import { CheckIcon, ChevronsUpDownIcon } from './icons'
 
-const { withProvider, withContext } = createStyleContext(select)
+const { withProvider, withContext } = createSlotRecipeContext(select)
 
-type StyleProps = SelectVariantProps & HTMLStyledProps<'div'>
+// only what Panda adds: ark's Root already supplies the div attributes, and
+// merging HTMLStyledProps<'div'> would let Qwik's on*$ index signature
+// replace ark's typed callbacks (onValueChange$, ...)
+type StyleProps = SelectVariantProps & JsxStyleProps & UnstyledProps
 
 export type RootProps<T extends CollectionItem> = Assign<SelectRootProps<T>, StyleProps>
 
@@ -55,7 +58,7 @@ export type { SelectValueChangeDetails as ValueChangeDetails } from '@ark-ui/qwi
 
 const StyledItemIndicator = withContext(Select.ItemIndicator, 'itemIndicator')
 
-export const ItemIndicator = component$<HTMLStyledProps<'div'>>((props) => {
+export const ItemIndicator = component$<ComponentProps<typeof StyledItemIndicator>>((props) => {
   const item = useSelectItemContext()
 
   return item?.selected ? (

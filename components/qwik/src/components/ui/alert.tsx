@@ -1,10 +1,10 @@
 import { ark } from '@ark-ui/qwik/factory'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { alert } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 import { InfoIcon } from './icons'
 
-const { withProvider, withContext } = createStyleContext(alert)
+const { withProvider, withContext } = createSlotRecipeContext(alert)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(ark.div, 'root')

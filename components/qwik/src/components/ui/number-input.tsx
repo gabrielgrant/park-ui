@@ -1,10 +1,10 @@
 import { NumberInput } from '@ark-ui/qwik/number-input'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { numberInput } from 'styled-system/recipes'
 import type { ComponentProps } from 'styled-system/types'
 import { ChevronDownIcon, ChevronUpIcon } from './icons'
 
-const { withProvider, withContext } = createStyleContext(numberInput)
+const { withProvider, withContext } = createSlotRecipeContext(numberInput)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(NumberInput.Root, 'root')

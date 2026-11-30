@@ -4,7 +4,7 @@ import * as StyledCheckbox from '@/components/ui/checkbox'
 
 export type { CheckboxCheckedState } from '@ark-ui/qwik/checkbox'
 
-export interface CheckboxProps extends StyledCheckbox.RootProps {
+export type CheckboxProps = StyledCheckbox.RootProps & {
   inputProps?: StyledCheckbox.HiddenInputProps
   'aria-label'?: string
 }
