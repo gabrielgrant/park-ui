@@ -1,8 +1,35 @@
 ---
 title: Migration
-description: TBD
+description: Upgrade guides for breaking changes in Park UI and its dependencies.
 metaDescription: Ready to upgrade? Follow our comprehensive migration guide to update your Park UI components, covering all breaking changes and new features.
 category: getting-started
 ---
 
 Learn how to migrate from Park UI to Park UI
+## Panda CSS v2
+
+Park UI's components now target [Panda CSS v2](https://panda-css.com/docs/get-started/upgrading-to-v2). If you added
+components with the CLI while on Panda v1, upgrade in this order:
+
+1. Upgrade every `@pandacss/*` package to v2 together and follow Panda's
+   [Upgrading to v2](https://panda-css.com/docs/get-started/upgrading-to-v2) guide. Panda v2 needs Node 22 or newer.
+2. List the presets explicitly in `panda.config.ts`. Panda v2 no longer adds them for you:
+
+```ts
+presets: ['@pandacss/preset-base', '@pandacss/preset-panda', /* ... */],
+```
+
+3. In every component you copied into your project, replace `createStyleContext` with `createSlotRecipeContext`. The
+   `withRootProvider`, `withProvider` and `withContext` helpers it returns work the same way:
+
+```tsx
+// before
+import { createStyleContext } from 'styled-system/jsx'
+const { withProvider, withContext } = createStyleContext(accordion)
+
+// after
+import { createSlotRecipeContext } from 'styled-system/jsx'
+const { withProvider, withContext } = createSlotRecipeContext(accordion)
+```
+
+4. Run `panda codegen --clean` to regenerate `styled-system`.
