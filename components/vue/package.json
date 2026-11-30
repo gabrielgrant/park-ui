@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "prepare": "panda codegen --clean --silent"
+    "prepare": "panda codegen --clean --log-level silent"
   },
   "dependencies": {
     "@ark-ui/vue": "5.30.0",
@@ -11,9 +11,9 @@
     "vue": "3.5.27"
   },
   "devDependencies": {
-    "@pandacss/dev": "1.8.1",
-    "@pandacss/preset-base": "1.8.1",
-    "@pandacss/preset-panda": "1.8.1",
+    "@pandacss/dev": "2.6.0",
+    "@pandacss/preset-base": "2.6.0",
+    "@pandacss/preset-panda": "2.6.0",
     "@park-ui/preset": "workspace:*",
     "@park-ui/scripts": "workspace:*"
   }
