@@ -531,7 +531,7 @@ Checklist per file (follow literally):
 3. **Qwik City vs bare Vite for the dev playground** — City exercises
    SSR-streaming closer to real apps; recommendation: City. Needed: T4.
 4. **`@qwik.dev/core` pinning** — pin exactly (same version as Ark:
-   `2.0.0-rc.4` at time of writing) and bump in lockstep with Ark
+   `2.0.0-rc.5` at time of writing) and bump in lockstep with Ark
    (ARK-PLAN P5 risk: Zag adapter uses internals).
 5. **Vue precedent** — `components/vue` is a stub not yet in
    `frameworks.ts`; if Vue enablement PRs land first, crib their
@@ -604,6 +604,17 @@ Decision log (append dated entries; S1's contract verdict lands here first):
   e2e 4/4. Panda 2 also warns that the preset's checkbox `solid` variant
   nests `control` twice, so those styles never apply; that is an existing
   preset bug in every framework (Panda 1 was silent), left for a separate fix.
+- **2026-11-30 — Panda 2.6.0, plugin 0.4.0, Qwik 2.0.0-rc.5; Vite held at
+  8.3.5.** Followed Ark's branch, which moved to Qwik rc.5, Zag 1.49.0 and
+  Vite 8.4.0. Plugin 0.4.0 adds `useClassNames` to `createSlotRecipeContext`
+  (upstream Panda 2.6.0 added it for the other frameworks). Vite stays at
+  8.3.5 here: with 8.4.0 the dev server answers 404 for the Qwik segment
+  files of `@zag-js/qwik`, whose TypeScript source sits under
+  `ark/packages/qwik/node_modules` (requests like
+  `/@fs/.../node_modules/@zag-js/qwik/src/machine.ts_useMachine_useVisibleTask_….js`),
+  so the machine never wakes after SSR + resume. Swapping only Vite back to
+  8.3.5 fixes it; reproducible both ways. Not yet reported upstream. All
+  green on 8.3.5: typecheck, lint, headless 6, browser 3, e2e 4/4.
 
 ---
 
