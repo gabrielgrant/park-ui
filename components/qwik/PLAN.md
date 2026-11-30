@@ -113,7 +113,7 @@ npm deps.
 
 | Layer | Repo / branch | Status |
 | --- | --- | --- |
-| Panda Qwik-2 support | `gabrielgrant/panda`, branch `claude/panda-qwik-v2-support-3nl3s5` | contract verified (S1); **target is `jsxFramework: 'qwikv2'`** (`'qwik'` = Qwik 1) |
+| Panda 2 + Qwik 2 JSX | `gabrielgrant/panda`, branch `claude/v2-qwik-jsx` (Panda 2.5.0) | **target is `jsxFramework: 'qwik'`**; API is `createSlotRecipeContext`; see Part 5d for open fork bugs. (Earlier Panda 1 fork: `claude/panda-qwik-v2-support-3nl3s5`, `'qwikv2'` target.) |
 | `@zag-js/qwik` 1.42.0 | `gabrielgrant/zag`, branch `claude/confident-sagan-d2abxy` | unpublished fork; NOT on npm; Qwik 2.0.0-rc.4 |
 | `@ark-ui/qwik` 0.1.0 | `gabrielgrant/ark`, branch `claude/busy-noether-lu8dvd` | **component surface complete (60 dirs)**; no dist build (exports point at TS source); asChild/RootProvider/Context absent; Portal is a near-no-op |
 | `@park-ui/qwik` | this repo | this plan |
@@ -147,10 +147,10 @@ Gates this imposes:
 #   <parent>/park-ui    (this repo)
 #   <parent>/ark-qwik   (gabrielgrant/ark @ claude/busy-noether-lu8dvd; a worktree is fine; NO install needed)
 #   <parent>/zag        (gabrielgrant/zag @ claude/confident-sagan-d2abxy; `pnpm install --ignore-scripts`)
-#   <parent>/panda      (gabrielgrant/panda @ claude/panda-qwik-v2-support-3nl3s5; `pnpm install && pnpm build`)
+#   <parent>/panda-v2   (gabrielgrant/panda @ claude/v2-qwik-jsx; `pnpm install && pnpm -r --filter=./packages/** --filter='!@pandacss/compiler-wasm' build` — needs a Rust toolchain for the native compiler)
 git clone -b claude/busy-noether-lu8dvd https://github.com/gabrielgrant/ark ../ark-qwik
 git clone -b claude/confident-sagan-d2abxy https://github.com/gabrielgrant/zag ../zag && (cd ../zag && pnpm install --ignore-scripts)
-git clone -b claude/panda-qwik-v2-support-3nl3s5 https://github.com/gabrielgrant/panda ../panda && (cd ../panda && pnpm install --ignore-scripts && pnpm build)
+git clone -b claude/v2-qwik-jsx https://github.com/gabrielgrant/panda ../panda-v2 && (cd ../panda-v2 && pnpm install --ignore-scripts && pnpm -r --filter=./packages/** --filter='!@pandacss/compiler-wasm' build)
 bun install --ignore-scripts && bun run local:sync   # re-run local:sync after every bun install
 bun run qwik prepare:local                           # panda codegen via the fork CLI
 ```
@@ -674,6 +674,52 @@ Decision log (append dated entries; S1's contract verdict lands here first):
   - `./examples` export removed from package.json (react/solid use it for
     Storybook / live previews; qwik has neither — the website reads example
     source files directly).
+
+- **2026-11-30 — moved to Panda 2.** This branch
+  (`claude/park-ui-qwik-panda-v2`) sits on `claude/panda-v2-migration`, the
+  upstream-PR branch that moves all of Park UI (react, solid, preset,
+  website, registry) to Panda 2.6.0. The qwik package now builds with the
+  Panda fork's `claude/v2-qwik-jsx` (Panda 2.5.0, Qwik 2 JSX in core):
+  `jsxFramework: 'qwik'`, `createSlotRecipeContext`, codegen via
+  `prepare:local` from `../panda-v2`. Code changes: props are intersection
+  types instead of `interface extends` (Panda 2 style props come from
+  mapped/conditional types that interfaces drop); select/combobox Root
+  casts merge only Panda's additions (variants, style props, unstyled) —
+  merging `HTMLStyledProps<'div'>` pulled in Qwik's `on${string}$` index
+  signature, and ark's `Assign` then replaced every typed callback with the
+  DOM handler type; `prettier` declared as a devDependency (optional peer
+  of `@qwik.dev/core` used by its test utilities). Gate: tsc 0, biome
+  clean, headless 261/261, browser 48 passed / 2 expected fail (Part 5d #1)
+  / 2 skipped.
+
+## Part 5d — Panda 2 fork (`claude/v2-qwik-jsx`) status
+
+New bugs found while migrating:
+1. **Any prop change on a `createSlotRecipeContext` `withProvider` root
+   re-mounts its whole subtree** (root element replaced, all descendant
+   state reset — a checked Checkbox unchecks when its size changes; a
+   combobox's content re-mounts on every keystroke because its collection
+   changes). Reproduced with Panda alone in
+   `tests/recipe-context-remount.browser.test.tsx` (`it.fails`); works on
+   the Panda 1 fork. **Blocks shipping on Panda 2.** Experiments ruled out
+   the per-render `createSignal` tick in `renderHost`; the cause is
+   elsewhere in the host/wrapper render path.
+2. `ComponentProps<typeof styledX>` is `never` for qwik — Qwik's `PropsOf`
+   can't read Panda's `StyledComponent` call signature. Worked around by a
+   TEMPORARY `codegen:prepare` plugin in `panda.config.ts`
+   (`Parameters<T>[0]` for StyledComponent); the fix belongs in the fork's
+   generated `types/jsx.d.ts`.
+3. Dev builds add a hidden HMR `<script :=":useOn">` next to each
+   recipe-context host (the hosts render no element of their own). Harmless
+   (absent in production) but visible to DOM-shape assertions.
+
+Panda 1 fork issues (Part 5c) on the v2 fork: `$` callbacks with bare
+arrows and Qwik class lists are fixed per the fork's commits (the explicit
+`$()` in examples still compiles, so examples were left as they are); the
+always-passed `<Slot>` child and `forwardProps` behaviour were not
+re-tested in isolation — the workarounds stay and the suites pass with
+them. v2 `codegen:prepare` artifact files are keyed by `path` (relative to
+outdir), not `file`.
 
 ## Part 5b — Qwik porting rules learned in Phases 2–3
 
