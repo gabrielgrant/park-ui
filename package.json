@@ -18,7 +18,10 @@
     "react": "bun run --cwd components/react",
     "solid": "bun run --cwd components/solid",
     "vue": "bun run --cwd components/vue",
-    "web": "bun run --cwd website"
+    "web": "bun run --cwd website",
+    "local:sync": "bun packages/scripts/src/local-sync.ts",
+    "local:revert": "bun packages/scripts/src/local-sync.ts --revert",
+    "qwik": "bun run --cwd components/qwik"
   },
   "devDependencies": {
     "@biomejs/biome": "2.3.12",
