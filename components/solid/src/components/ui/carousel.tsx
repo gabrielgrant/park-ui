@@ -1,9 +1,9 @@
 import { Carousel, useCarouselContext } from '@ark-ui/solid/carousel'
 import { type ComponentProps, For } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { carousel } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(carousel)
+const { withProvider, withContext } = createSlotRecipeContext(carousel)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Carousel.Root, 'root', {

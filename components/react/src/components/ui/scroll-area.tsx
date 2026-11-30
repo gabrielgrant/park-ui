@@ -1,10 +1,10 @@
 'use client'
 import { ScrollArea } from '@ark-ui/react/scroll-area'
 import type { ComponentProps } from 'react'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { scrollArea } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(scrollArea)
+const { withProvider, withContext } = createSlotRecipeContext(scrollArea)
 
 export type RootProps = ComponentProps<typeof Root>
 export type ContentProps = ComponentProps<typeof Content>

@@ -1,10 +1,10 @@
 'use client'
 import { Carousel, useCarouselContext } from '@ark-ui/react/carousel'
 import { type ComponentProps, forwardRef } from 'react'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { carousel } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(carousel)
+const { withProvider, withContext } = createSlotRecipeContext(carousel)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Carousel.Root, 'root', {

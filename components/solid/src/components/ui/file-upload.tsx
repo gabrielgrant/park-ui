@@ -1,11 +1,11 @@
 import { FileUpload, useFileUploadContext } from '@ark-ui/solid/file-upload'
 import { FileIcon, XIcon } from 'lucide-solid'
 import { type ComponentProps, createMemo, For, Show, splitProps } from 'solid-js'
-import { createStyleContext, type HTMLStyledProps, Stack } from 'styled-system/jsx'
+import { createSlotRecipeContext, type HTMLStyledProps, Stack } from 'styled-system/jsx'
 import { fileUpload } from 'styled-system/recipes'
 import { Span } from '@/components/ui'
 
-const { withProvider, withContext } = createStyleContext(fileUpload)
+const { withProvider, withContext } = createSlotRecipeContext(fileUpload)
 
 export type RootProps = ComponentProps<typeof Root>
 export type ItemProps = ComponentProps<typeof Item>

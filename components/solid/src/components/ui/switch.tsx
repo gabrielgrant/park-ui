@@ -1,10 +1,10 @@
 import { ark } from '@ark-ui/solid'
 import { Switch, useSwitchContext } from '@ark-ui/solid/switch'
 import { type ComponentProps, type JSX, Show, splitProps } from 'solid-js'
-import { createStyleContext, styled } from 'styled-system/jsx'
+import { createSlotRecipeContext, styled } from 'styled-system/jsx'
 import { switchRecipe } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(switchRecipe)
+const { withProvider, withContext } = createSlotRecipeContext(switchRecipe)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Switch.Root, 'root')

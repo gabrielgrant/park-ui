@@ -1,10 +1,10 @@
 import { ark } from '@ark-ui/solid/factory'
 import { ChevronRightIcon } from 'lucide-solid'
 import type { ComponentProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { breadcrumb } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(breadcrumb)
+const { withProvider, withContext } = createSlotRecipeContext(breadcrumb)
 
 export type RootProps = ComponentProps<typeof Root>
 

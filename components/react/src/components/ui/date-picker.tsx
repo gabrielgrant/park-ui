@@ -1,10 +1,10 @@
 'use client'
 import { DatePicker } from '@ark-ui/react/date-picker'
 import type { ComponentProps } from 'react'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { datePicker } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(datePicker)
+const { withProvider, withContext } = createSlotRecipeContext(datePicker)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(DatePicker.Root, 'root')

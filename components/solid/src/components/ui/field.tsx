@@ -1,9 +1,9 @@
 import { Field } from '@ark-ui/solid/field'
 import type { ComponentProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { field } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(field)
+const { withProvider, withContext } = createSlotRecipeContext(field)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Field.Root, 'root')

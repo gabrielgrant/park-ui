@@ -1,10 +1,10 @@
 import { Avatar } from '@ark-ui/solid/avatar'
 import { UserIcon } from 'lucide-solid'
 import { type ComponentProps, type JSX, splitProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { avatar } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(avatar)
+const { withProvider, withContext } = createSlotRecipeContext(avatar)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Avatar.Root, 'root')

@@ -1,11 +1,11 @@
 import { Pagination, usePaginationContext } from '@ark-ui/solid/pagination'
 import { EllipsisIcon } from 'lucide-solid'
 import { type ComponentProps, For, type JSX } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { pagination } from 'styled-system/recipes'
 import { IconButton } from './icon-button'
 
-const { withProvider, withContext } = createStyleContext(pagination)
+const { withProvider, withContext } = createSlotRecipeContext(pagination)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Pagination.Root, 'root')

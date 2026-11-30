@@ -1,9 +1,9 @@
 import { ScrollArea } from '@ark-ui/solid/scroll-area'
 import type { ComponentProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { scrollArea } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(scrollArea)
+const { withProvider, withContext } = createSlotRecipeContext(scrollArea)
 
 export type RootProps = ComponentProps<typeof Root>
 export type ContentProps = ComponentProps<typeof Content>

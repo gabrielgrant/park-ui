@@ -1,9 +1,9 @@
 import { ColorPicker } from '@ark-ui/solid/color-picker'
 import type { ComponentProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { colorPicker } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(colorPicker)
+const { withProvider, withContext } = createSlotRecipeContext(colorPicker)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(ColorPicker.Root, 'root')

@@ -1,9 +1,9 @@
 import { Editable } from '@ark-ui/solid/editable'
 import type { ComponentProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { editable } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(editable)
+const { withProvider, withContext } = createSlotRecipeContext(editable)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Editable.Root, 'root')

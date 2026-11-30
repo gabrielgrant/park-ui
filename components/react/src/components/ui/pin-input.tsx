@@ -1,10 +1,10 @@
 'use client'
 import { PinInput } from '@ark-ui/react/pin-input'
 import type { ComponentProps } from 'react'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { pinInput } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(pinInput)
+const { withProvider, withContext } = createSlotRecipeContext(pinInput)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(PinInput.Root, 'root', {

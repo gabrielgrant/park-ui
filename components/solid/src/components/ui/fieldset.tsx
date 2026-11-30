@@ -1,10 +1,10 @@
 import { ark } from '@ark-ui/solid/factory'
 import { Fieldset } from '@ark-ui/solid/fieldset'
 import type { ComponentProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { fieldset } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(fieldset)
+const { withProvider, withContext } = createSlotRecipeContext(fieldset)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Fieldset.Root, 'root')

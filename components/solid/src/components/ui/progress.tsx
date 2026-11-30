@@ -1,9 +1,9 @@
 import { Progress } from '@ark-ui/solid/progress'
 import type { ComponentProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { progress } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(progress)
+const { withProvider, withContext } = createSlotRecipeContext(progress)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Progress.Root, 'root')

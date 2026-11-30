@@ -2,10 +2,10 @@
 import { TagsInput, useTagsInputContext } from '@ark-ui/react/tags-input'
 import { XIcon } from 'lucide-react'
 import type { ComponentProps } from 'react'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { tagsInput } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(tagsInput)
+const { withProvider, withContext } = createSlotRecipeContext(tagsInput)
 
 export type RootProps = ComponentProps<typeof Root>
 export type ItemProps = ComponentProps<typeof Item>

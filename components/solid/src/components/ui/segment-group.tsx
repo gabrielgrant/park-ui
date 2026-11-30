@@ -1,9 +1,9 @@
 import { SegmentGroup } from '@ark-ui/solid/segment-group'
 import { type ComponentProps, createMemo, For, type JSX, splitProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { segmentGroup } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(segmentGroup)
+const { withProvider, withContext } = createSlotRecipeContext(segmentGroup)
 
 export type RootProps = ComponentProps<typeof Root>
 

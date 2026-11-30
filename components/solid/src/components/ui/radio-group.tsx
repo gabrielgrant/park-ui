@@ -1,9 +1,9 @@
 import { RadioGroup } from '@ark-ui/solid/radio-group'
 import type { ComponentProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { radioGroup } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(radioGroup)
+const { withProvider, withContext } = createSlotRecipeContext(radioGroup)
 
 export type RootProps = ComponentProps<typeof Root>
 export type ItemProps = ComponentProps<typeof Item>

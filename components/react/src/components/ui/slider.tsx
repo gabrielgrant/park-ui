@@ -2,10 +2,10 @@
 import { ark } from '@ark-ui/react/factory'
 import { Slider, useSliderContext } from '@ark-ui/react/slider'
 import { type ComponentProps, forwardRef } from 'react'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { slider } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(slider)
+const { withProvider, withContext } = createSlotRecipeContext(slider)
 
 export const Root = withProvider(Slider.Root, 'root')
 export const Control = withContext(Slider.Control, 'control')

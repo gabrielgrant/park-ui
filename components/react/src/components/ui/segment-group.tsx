@@ -1,10 +1,10 @@
 'use client'
 import { SegmentGroup } from '@ark-ui/react/segment-group'
 import { type ComponentProps, type ReactNode, useMemo } from 'react'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { segmentGroup } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(segmentGroup)
+const { withProvider, withContext } = createSlotRecipeContext(segmentGroup)
 
 export type RootProps = ComponentProps<typeof Root>
 

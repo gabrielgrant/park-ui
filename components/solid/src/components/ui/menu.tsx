@@ -2,10 +2,10 @@ import { Menu, useMenuItemContext } from '@ark-ui/solid/menu'
 import { CheckIcon, ChevronDownIcon } from 'lucide-solid'
 import type { ComponentProps } from 'solid-js'
 import { Show } from 'solid-js'
-import { createStyleContext, type HTMLStyledProps } from 'styled-system/jsx'
+import { createSlotRecipeContext, type HTMLStyledProps } from 'styled-system/jsx'
 import { menu } from 'styled-system/recipes'
 
-const { withRootProvider, withContext } = createStyleContext(menu)
+const { withRootProvider, withContext } = createSlotRecipeContext(menu)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withRootProvider(Menu.Root, {

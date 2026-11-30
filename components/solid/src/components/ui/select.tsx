@@ -3,11 +3,11 @@ import { ark } from '@ark-ui/solid/factory'
 import { Select, useSelectItemContext } from '@ark-ui/solid/select'
 import { CheckIcon, ChevronsUpDownIcon } from 'lucide-solid'
 import { Show } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { type SelectVariantProps, select } from 'styled-system/recipes'
 import type { HTMLStyledProps } from 'styled-system/types'
 
-const { withProvider, withContext } = createStyleContext(select)
+const { withProvider, withContext } = createSlotRecipeContext(select)
 
 type StyleProps = SelectVariantProps & HTMLStyledProps<'div'>
 

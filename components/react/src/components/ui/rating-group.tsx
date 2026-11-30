@@ -12,10 +12,10 @@ import {
   isValidElement,
   type ReactElement,
 } from 'react'
-import { createStyleContext, type HTMLStyledProps } from 'styled-system/jsx'
+import { createSlotRecipeContext, type HTMLStyledProps } from 'styled-system/jsx'
 import { ratingGroup } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(ratingGroup)
+const { withProvider, withContext } = createSlotRecipeContext(ratingGroup)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(RatingGroup.Root, 'root')

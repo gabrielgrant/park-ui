@@ -1,10 +1,10 @@
 import { ark } from '@ark-ui/solid/factory'
 import { InfoIcon } from 'lucide-solid'
 import type { ComponentProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { alert } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(alert)
+const { withProvider, withContext } = createSlotRecipeContext(alert)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(ark.div, 'root')

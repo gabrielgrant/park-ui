@@ -1,10 +1,10 @@
 import { Tooltip as ArkTooltip } from '@ark-ui/solid/tooltip'
 import { type ComponentProps, type JSX, Show, splitProps } from 'solid-js'
 import { Portal } from 'solid-js/web'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { tooltip } from 'styled-system/recipes'
 
-const { withRootProvider, withContext } = createStyleContext(tooltip)
+const { withRootProvider, withContext } = createSlotRecipeContext(tooltip)
 
 type RootProps = ComponentProps<typeof Root>
 type ContentProps = ComponentProps<typeof Content>

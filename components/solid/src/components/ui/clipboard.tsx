@@ -1,10 +1,10 @@
 import { Clipboard } from '@ark-ui/solid/clipboard'
 import { CheckIcon, CopyIcon } from 'lucide-solid'
 import type { ComponentProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { clipboard } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(clipboard)
+const { withProvider, withContext } = createSlotRecipeContext(clipboard)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(Clipboard.Root, 'root')

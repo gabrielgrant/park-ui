@@ -1,10 +1,10 @@
 import { NumberInput } from '@ark-ui/solid/number-input'
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-solid'
 import type { ComponentProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { numberInput } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(numberInput)
+const { withProvider, withContext } = createSlotRecipeContext(numberInput)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(NumberInput.Root, 'root')

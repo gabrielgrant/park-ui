@@ -2,10 +2,10 @@ import { Combobox, useComboboxItemContext } from '@ark-ui/solid/combobox'
 import { ark } from '@ark-ui/solid/factory'
 import { CheckIcon, ChevronsUpDownIcon, XIcon } from 'lucide-solid'
 import { Show } from 'solid-js'
-import { createStyleContext, type HTMLStyledProps } from 'styled-system/jsx'
+import { createSlotRecipeContext, type HTMLStyledProps } from 'styled-system/jsx'
 import { type ComboboxVariantProps, combobox } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(combobox)
+const { withProvider, withContext } = createSlotRecipeContext(combobox)
 
 export type RootProps = HTMLStyledProps<'div'> & ComboboxVariantProps
 

@@ -1,9 +1,9 @@
 import { PinInput } from '@ark-ui/solid/pin-input'
 import type { ComponentProps } from 'solid-js'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { pinInput } from 'styled-system/recipes'
 
-const { withProvider, withContext } = createStyleContext(pinInput)
+const { withProvider, withContext } = createSlotRecipeContext(pinInput)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withProvider(PinInput.Root, 'root', {

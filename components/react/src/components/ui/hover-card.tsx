@@ -1,10 +1,10 @@
 'use client'
 import { HoverCard } from '@ark-ui/react/hover-card'
 import type { ComponentProps } from 'react'
-import { createStyleContext } from 'styled-system/jsx'
+import { createSlotRecipeContext } from 'styled-system/jsx'
 import { hoverCard } from 'styled-system/recipes'
 
-const { withRootProvider, withContext } = createStyleContext(hoverCard)
+const { withRootProvider, withContext } = createSlotRecipeContext(hoverCard)
 
 export type RootProps = ComponentProps<typeof Root>
 export const Root = withRootProvider(HoverCard.Root)
