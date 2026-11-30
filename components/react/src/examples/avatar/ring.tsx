@@ -4,7 +4,7 @@ export const App = () => {
   return (
     <Avatar.Root
       size="lg"
-      outline="2px solid token(colors.colorPalette.solid)"
+      outline="2px solid token(colors.colorPalette.solid.bg)"
       outlineOffset="0.125em"
     >
       <Avatar.Image src="https://avatars.githubusercontent.com/u/1846056?v=4" />

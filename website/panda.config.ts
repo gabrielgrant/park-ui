@@ -2,14 +2,14 @@ import { defineConfig, defineTextStyles } from '@pandacss/dev'
 import { plugin, preset } from '@park-ui/preset'
 import typographyPreset from 'pandacss-preset-typography'
 
-// @ts-expect-error
 const textStyles = defineTextStyles({
   header: {
     value: {
       color: 'fg.muted',
       textTransform: 'uppercase',
       fontFamily: 'code',
-      textStyle: 'xs',
+      fontSize: 'xs',
+      lineHeight: '1.125rem',
       fontWeight: 'medium',
       letterSpacing: 'widest',
     },
@@ -86,7 +86,7 @@ export default defineConfig({
         properties: {
           boxShadow: ['*'],
           height: ['*'],
-          textStyles: ['*'],
+          textStyle: ['*'],
           width: ['*'],
         },
       },

@@ -1,5 +1,6 @@
 import { Flex, HStack, Stack } from 'styled-system/jsx'
-import { type Token, token } from 'styled-system/tokens'
+import { token } from 'styled-system/tokens'
+import type { Token } from 'styled-system/types'
 import { match } from 'ts-pattern'
 import { Text } from '@/components/ui'
 import { type AccentColor, type GrayColor, grayColors } from '~/lib/theme'

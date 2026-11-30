@@ -1,6 +1,7 @@
 import { Match } from 'effect'
 import { Flex, Grid } from 'styled-system/jsx'
-import { type Token, token } from 'styled-system/tokens'
+import { token } from 'styled-system/tokens'
+import type { Token } from 'styled-system/types'
 import { Text } from '@/components/ui'
 
 export const BorderRadiusTokens = () => {
