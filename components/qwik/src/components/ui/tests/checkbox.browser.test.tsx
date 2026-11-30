@@ -74,11 +74,13 @@ const VariantToggle = component$(() => {
 
 it('recomputes slot classes when a variant prop changes client-side', async () => {
   const screen = await render(<VariantToggle />)
-  const root = screen.getByText('Sized').element().closest('[data-part="root"]')
+  // re-query each time: on the Panda 2 fork a variant change re-mounts the
+  // root (see recipe-context-remount.browser.test.tsx)
+  const rootClass = () => document.querySelector('[data-part="root"]')?.getAttribute('class') ?? ''
 
-  expect(root?.getAttribute('class')).toContain('checkbox__root--size_sm')
+  expect(rootClass()).toContain('checkbox__root--size_sm')
 
   await screen.getByText('toggle size').click()
 
-  await expect.poll(() => root?.getAttribute('class')).toContain('checkbox__root--size_lg')
+  await expect.poll(rootClass).toContain('checkbox__root--size_lg')
 })
